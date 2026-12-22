@@ -1,3 +1,6 @@
 src/
 *.png
 !assets/**
+demo-pack/
+/stp-demo-files.zip
+!demo-files/**

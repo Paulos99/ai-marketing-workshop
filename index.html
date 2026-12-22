@@ -1464,6 +1464,29 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
   background: rgba(255, 255, 255, 0.18);
 }
 
+/* ==================== SLIDE 9 DEMO PANEL ==================== */
+.s9-cards .dark-card { padding: 18px 20px; }
+.s9-cards .card-title { font-size: 18px !important; margin: 6px 0; }
+.s9-cards .card-text { font-size: 13.5px; line-height: 1.4; }
+.s9-panel { margin-top: 14px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; }
+.s9-prompt-col, .s9-files-col { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px 16px; min-width: 0; }
+.s9-note { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.82); margin-bottom: 10px; }
+.s9-prompt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #7DD3FC; }
+.s9-copy { border: 0; border-radius: 999px; padding: 7px 14px; background: #0284C7; color: #fff; font: 700 12.5px/1 var(--font-body); cursor: pointer; }
+.s9-copy.is-done { background: #10B981; }
+.s9-prompt { margin: 0; white-space: pre-wrap; font: 500 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; color: #E2E8F0; background: #0b0c12; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; max-height: 150px; overflow: auto; }
+.s9-files-title { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #7DD3FC; margin-bottom: 8px; }
+.s9-files { display: flex; flex-direction: column; gap: 8px; }
+.s9-file { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.s9-file--zip { background: rgba(2,132,199,0.16); border-color: rgba(125,211,252,0.35); }
+.s9-ext { flex: none; width: 42px; height: 48px; border-radius: 6px 14px 6px 6px; display: grid; place-items: center; font: 800 10.5px/1 var(--font-body); color: #fff; }
+.s9-ext--JPG { background: #EC4899; } .s9-ext--XLSX { background: #10B981; } .s9-ext--CSV { background: #F97316; } .s9-ext--ZIP { background: #7C3AED; }
+.s9-file-meta { min-width: 0; flex: 1; }
+.s9-file-name { font-size: 12.5px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s9-file-size { font-size: 11.5px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+.s9-dl { flex: none; text-decoration: none; padding: 7px 12px; border-radius: 999px; background: #fff; color: #111114; font: 700 12px/1 var(--font-body); }
+.s9-dl:hover { background: #7DD3FC; }
+
   </style>
 </head>
 <body>
@@ -2688,7 +2711,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 </div>
                 <span class="sample-badge" id="s9SelectedBadge">Выбран вариант №1</span>
               </div>
-              <div class="grid-3" id="s9DemoCards" style="gap:18px;">
+              <div class="grid-3 s9-cards" id="s9DemoCards" style="gap:14px;">
                 <article class="dark-card dark-card--clickable" data-s9="crop" style="border-color:#0284C7;box-shadow:0 18px 36px rgba(2,132,199,0.28);">
                   <span class="card-tag">Для дизайнеров и SMM</span>
                   <h3 class="card-title" style="font-size:21px;">Нарезка фото комплектов StP</h3>
@@ -2705,8 +2728,16 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                   <p class="card-text">Подбор комплекта StP по типу кузова и зонам авто либо интерактивный сплит сезонного бюджета по каналам.</p>
                 </article>
               </div>
-              <div class="vibe-app" style="margin-top:20px;">
-                <div style="font-size:15px;color:rgba(255,255,255,0.9);line-height:1.5;" id="s9DemoNote"><b>Что покажем в варианте «Нарезка фото комплектов StP»:</b> перетаскиваем картинку набора шумоизоляции, выбираем форматы (3:4, 1:1, 9:16, 16:9), добавляем плашку линейки и скачиваем готовый архив.</div>
+              <div class="s9-panel">
+                <div class="s9-prompt-col">
+                  <div id="s9DemoNote" class="s9-note"></div>
+                  <div class="s9-prompt-head"><span>Промпт для Codex</span><button type="button" class="s9-copy" id="s9CopyBtn">Скопировать промпт</button></div>
+                  <pre class="s9-prompt" id="s9Prompt"></pre>
+                </div>
+                <div class="s9-files-col">
+                  <div class="s9-files-title">Тестовые файлы</div>
+                  <div class="s9-files" id="s9Files"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -3650,7 +3681,7 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
     },
     reviews: {
       badge: 'Выбран вариант №2',
-      note: '<b>Что покажем в варианте «Разбор отзывов и вопросов WB/Ozon»:</b> загружаем таблицу с 200 отзывами о вибродемпфере, за 10 секунд видим главные вопросы автовладельцев, правки в слайды и готовые ответы.'
+      note: '<b>Что покажем в варианте «Разбор отзывов и вопросов WB/Ozon»:</b> загружаем таблицу с 80 отзывами о вибродемпфере, за 10 секунд видим главные вопросы автовладельцев, правки в слайды и готовые ответы.'
     },
     budget: {
       badge: 'Выбран вариант №3',
@@ -3669,8 +3700,29 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
       });
       document.getElementById('s9SelectedBadge').textContent = d.badge;
       document.getElementById('s9DemoNote').innerHTML = d.note;
+      s9Render(k);
     });
   });
+
+
+  const s9Data = {"crop": {"prompt": "«Собери простую HTML-страницу, куда я перетаскиваю фото комплекта шумоизоляции StP, выбираю нужные форматы (3:4 для WB/Ozon, 1:1 для постов, 9:16 для сторис, 16:9 для дилеров), добавляю чистую плашку с названием линейки и скачиваю готовые картинки в один клик.»", "files": [["01_photo_stp_kit_studio.jpg", "JPG", "128 КБ"], ["01_photo_stp_kit_card.jpg", "JPG", "116 КБ"]]}, "reviews": {"prompt": "«Прочитай файл 02_stp_wb_ozon_otzyvy_80.xlsx. Собери понятную сводку для менеджера маркетплейсов StP:\n1) Топ-5 частых вопросов автовладельцев и готовые вежливые ответы от имени бренда StP.\n2) Главные причины жалоб (3 и меньше звезды) с количеством упоминаний.\n3) 3 конкретные правки, которые нужно вынести на слайды инфографики карточек.\nСохрани итог в красивую HTML-страницу с фильтрами по товарам.»", "files": [["02_stp_wb_ozon_otzyvy_80.xlsx", "XLSX", "11 КБ"], ["02_stp_wb_ozon_otzyvy_80.csv", "CSV", "24 КБ"]]}, "budget": {"prompt": "«На основе файла 03_stp_kalkulyator_i_byudzhet.xlsx собери интерактивную HTML-страницу с двумя вкладками:\n1) Калькулятор подбора комплекта StP: выбор класса авто (седан, кроссовер, внедорожник) и галочки зон (4 двери, арки, пол и багажник) с мгновенным расчётом количества листов, веса комплекта и ориентировочной стоимости.\n2) Сценарии сезонного бюджета маркетинга StP с ползунками распределения по направлениям.»", "files": [["03_stp_kalkulyator_i_byudzhet.xlsx", "XLSX", "7 КБ"]]}, "zip": ["stp-demo-files.zip", "ZIP", "263 КБ"]};
+  function s9Render(k) {
+    const d = s9Data[k]; if (!d) return;
+    const fileRow = (f, zip) => '<div class="s9-file' + (zip ? ' s9-file--zip' : '') + '"><span class="s9-ext s9-ext--' + f[1] + '">' + f[1] + '</span><div class="s9-file-meta"><div class="s9-file-name">' + (zip ? 'Весь архив (.zip)' : f[0]) + '</div><div class="s9-file-size">' + (zip ? f[0] + ' · ' : '') + f[2] + '</div></div><a class="s9-dl" href="demo-files/' + f[0] + '" download>Скачать</a></div>';
+    document.getElementById('s9Prompt').textContent = d.prompt; const ph = document.querySelector('.s9-prompt-head span'); if (ph) ph.textContent = 'Промпт для Codex · Вариант №' + ({crop:1,reviews:2,budget:3})[k];
+    document.getElementById('s9Files').innerHTML = d.files.map((f) => fileRow(f, false)).join('') + fileRow(s9Data.zip, true);
+  }
+  const s9Copy = document.getElementById('s9CopyBtn');
+  if (s9Copy) {
+    s9Copy.addEventListener('click', () => {
+      const txt = document.getElementById('s9Prompt').textContent;
+      const done = () => { s9Copy.textContent = 'Скопировано ✓'; s9Copy.classList.add('is-done'); setTimeout(() => { s9Copy.textContent = 'Скопировать промпт'; s9Copy.classList.remove('is-done'); }, 2000); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback); else fallback();
+    });
+  }
+  s9Render('crop');
+  document.getElementById('s9DemoNote').innerHTML = s9Choices.crop.note;
 
   /* ==================== SLIDE 10: LIFE SCENARIOS ==================== */
   const s10Prompts = {
