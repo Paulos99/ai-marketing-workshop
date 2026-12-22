@@ -1,0 +1,15 @@
+{
+  "name": "Воркшоп: ИИ для маркетинга",
+  "short_name": "Воркшоп ИИ",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#111114",
+  "theme_color": "#111114"
+}

@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="booting">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#111114" />
+  <link rel="manifest" href="manifest.json" />
   <title>ИИ-агенты и вайбкодинг для маркетинга</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,26 +53,25 @@ html, body {
 }
 
 /* Outer centering shell */
+html, body { height: 100%; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+body { background: #111114; }
+html.booting .stage { opacity: 0; }
 .deck-shell {
   position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
   background: radial-gradient(circle at 50% 0%, #1c1c22 0%, #111114 68%);
   overflow: hidden;
 }
 
 /* Strict 16:9 Stage */
 .stage {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
   width: 1440px;
   height: 810px;
-  flex-shrink: 0;
-  transform: scale(var(--s, 1));
+  transition: opacity .4s ease;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
   transform-origin: center center;
   border-radius: 22px;
   overflow: hidden;
@@ -1260,10 +1264,32 @@ html, body {
 
 
 
+#rotate { display: none; position: fixed; inset: 0; z-index: 100; background: radial-gradient(circle at 50% 20%, #23232b 0%, #111114 70%); color: #fff; place-items: center; text-align: center; padding: calc(32px + env(safe-area-inset-top, 0px)) 28px calc(32px + env(safe-area-inset-bottom, 0px)); font-family: var(--font-body, 'Onest', sans-serif); }
+.rot-box { max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.rot-ico { width: 92px; height: 92px; color: #C8FF3D; animation: rotPhone 2.4s cubic-bezier(.7,0,.3,1) infinite; }
+@keyframes rotPhone { 0%,20% { transform: rotate(0); } 50%,80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+#rotate h2 { font-family: var(--font-display, 'Unbounded', sans-serif); font-weight: 900; font-size: 24px; line-height: 1.15; text-transform: uppercase; margin: 0; }
+.rot-sub { margin: 0; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.62); }
+.rot-btn { margin-top: 6px; border: 0; border-radius: 999px; padding: 16px 26px; font: 700 16px/1 'Onest', sans-serif; background: #C8FF3D; color: #111114; cursor: pointer; box-shadow: 0 12px 34px rgba(200,255,61,.25); }
+.rot-ios { display: none; margin: 0; font-size: 14px; color: rgba(255,255,255,.75); }
+html.fs-no .rot-btn { display: none; }
+html.fs-no .rot-ios { display: block; }
+html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
+@media (orientation: portrait) and (max-width: 900px) { #rotate { display: grid; } #viewport { visibility: hidden; } }
+
   </style>
 </head>
 <body>
-  <div class="deck-shell">
+  <div id="rotate" aria-live="polite">
+    <div class="rot-box">
+      <svg class="rot-ico" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="14" width="36" height="62" rx="7"/><path d="M44 66h8"/><path d="M78 40a30 30 0 0 1-10 34" /><path d="M70 72l-2 3 4 1"/></svg>
+      <h2>Поверните телефон горизонтально</h2>
+      <p class="rot-sub">Презентация в формате 16:9 лучше всего смотрится на полном экране</p>
+      <button type="button" id="fsBtn" class="rot-btn">Открыть на полный экран</button>
+      <p class="rot-ios">Для полного экрана: Поделиться → На экран «Домой»</p>
+    </div>
+  </div>
+  <div class="deck-shell" id="viewport">
     <main class="stage" id="stage" aria-label="Презентация воркшопа">
       <!-- ==================== SLIDE 1: HERO ==================== -->
       <section class="slide is-active" data-slide="1" aria-label="Титульный слайд">
@@ -2306,8 +2332,27 @@ html, body {
   </div>
 
   <script>
-(function(){function fit(){var st=document.getElementById('stage');if(!st)return;var w=window.innerWidth,h=window.innerHeight;var s=Math.min(w/1440,h/810);st.style.setProperty('--s',s);}
-window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,120);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();})();
+(function(){
+var vpEl=document.getElementById('viewport');
+function fit(){var st=document.getElementById('stage');if(!st)return;var w=(vpEl&&vpEl.clientWidth)||innerWidth,h=(vpEl&&vpEl.clientHeight)||innerHeight;st.style.setProperty('--s',Math.min(w/1440,h/810));}
+['resize','fullscreenchange','webkitfullscreenchange'].forEach(function(ev){(ev==='resize'?window:document).addEventListener(ev,function(){fit();setTimeout(fit,150);});});
+window.addEventListener('orientationchange',function(){setTimeout(fit,150);});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();
+window.__fit=fit;
+var root=document.documentElement,d=document,el=root;
+var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var standalone=(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;
+var supported=!isIOS&&!!(el.requestFullscreen||el.webkitRequestFullscreen);
+root.classList.add(standalone?'fs-standalone':(supported?'fs-ok':'fs-no'));
+function cur(){return d.fullscreenElement||d.webkitFullscreenElement;}
+function lock(){try{var o=screen.orientation;if(o&&o.lock)o.lock('landscape').catch(function(){});}catch(e){}}
+function enter(){try{var p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen&&el.webkitRequestFullscreen());if(p&&p.then)p.then(lock).catch(function(){});else lock();}catch(e){}}
+var tried=false,touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+window.FS={enter:enter,firstGesture:function(){if(tried||!touch||!supported||standalone||cur())return false;tried=true;enter();return true;}};
+var b=document.getElementById('fsBtn');if(b)b.addEventListener('click',function(){tried=true;enter();});
+if(vpEl)vpEl.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')FS.firstGesture();},{passive:true});
+Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,2000);})]).then(function(){fit();root.classList.remove('booting');});
+})();
 (function () {
   'use strict';
 
