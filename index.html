@@ -306,26 +306,32 @@ html.booting .stage { opacity: 0; }
 
 .hero-chip b { color: #ffffff; }
 
-/* Liquid Chrome WebGL Canvas */
+/* Liquid Chrome WebGL Canvas: large sculptural background layer clipped inside hero-panel */
+.hero-panel > :not(.chrome-canvas) {
+  position: relative;
+  z-index: 4;
+}
+
 .chrome-canvas {
   position: absolute;
   pointer-events: none;
-  z-index: 2;
+  z-index: 1;
   display: block;
+  opacity: 0.92;
 }
 
 .chrome-corner-tl {
-  top: -120px;
-  left: -120px;
-  width: 310px;
-  height: 310px;
+  top: -150px;
+  left: -140px;
+  width: 460px;
+  height: 460px;
 }
 
 .chrome-corner-br {
-  right: -36px;
-  bottom: -48px;
-  width: 470px;
-  height: 470px;
+  right: -70px;
+  bottom: -85px;
+  width: 680px;
+  height: 680px;
 }
 
 /* ===========================
@@ -1237,8 +1243,8 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 1.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-tl" data-chrome="corner" data-accent="#6366F1" width="320" height="320"></canvas>
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#6366F1" width="480" height="480"></canvas>
+              <canvas class="chrome-canvas chrome-corner-tl" data-chrome="corner" data-accent="#6366F1" width="460" height="460"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#6366F1" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Воркшоп для отдела маркетинга StP (Стандартпласт) · 60 минут</span>
                 <h1 class="hero-title">ИИ-агенты и вайбкодинг для маркетинга</h1>
@@ -1318,7 +1324,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 2.1: Intro & Interactive 3-level overview -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#2563EB" width="440" height="440"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#2563EB" width="680" height="680"></canvas>
               <div class="hero-content" style="max-width:960px;">
                 <span class="kicker-pill">Три уровня работы с ИИ</span>
                 <h2 class="hero-title">Чат, агент, вайбкодинг</h2>
@@ -1503,7 +1509,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 3.1: Why no zoo of 10 AI tools -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#0891B2" width="440" height="440"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#0891B2" width="680" height="680"></canvas>
               <div class="hero-content" style="max-width:980px;">
                 <span class="kicker-pill">Единая система отдела StP</span>
                 <h2 class="hero-title hero-title--md">Почему отделу не нужен зоопарк из 10 нейросетей</h2>
@@ -1676,7 +1682,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 4.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="torus" data-accent="#EC4899" width="450" height="450"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="torus" data-accent="#EC4899" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Роль 01 · Дизайнеры StP</span>
                 <h2 class="hero-title">Дизайнеры</h2>
@@ -1823,7 +1829,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 5.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#F97316" width="450" height="450"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#F97316" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Роль 02 · Маркетологи StP</span>
                 <h2 class="hero-title">Маркетологи</h2>
@@ -1970,7 +1976,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 6.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#10B981" width="450" height="450"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#10B981" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Роль 03 · Менеджер маркетплейсов StP</span>
                 <h2 class="hero-title">Менеджер маркетплейсов</h2>
@@ -2107,7 +2113,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 7.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="torus" data-accent="#7C3AED" width="450" height="450"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="torus" data-accent="#7C3AED" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Роль 04 · Директор по маркетингу StP</span>
                 <h2 class="hero-title">Директор по маркетингу</h2>
@@ -2255,7 +2261,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 8.1: 4-part formula -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#D97706" width="430" height="430"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#D97706" width="680" height="680"></canvas>
               <div class="hero-content" style="max-width:1160px;">
                 <span class="kicker-pill">Правило сильного результата</span>
                 <h2 class="hero-title hero-title--md">Как ставить задачу ИИ, чтобы работал с первого раза</h2>
@@ -2352,7 +2358,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 9.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#0284C7" width="460" height="460"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#0284C7" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Практика прямо сейчас</span>
                 <h2 class="hero-title">Живое демо за 5 минут</h2>
@@ -2443,7 +2449,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 10.1: Hero -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#14B8A6" width="450" height="450"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#14B8A6" width="680" height="680"></canvas>
               <div class="hero-content">
                 <span class="kicker-pill">Не только для работы</span>
                 <h2 class="hero-title">ИИ и вайбкодинг для обычной жизни</h2>
@@ -2630,8 +2636,8 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <!-- Screen 11.3: Final Q&A with 3D chrome -->
           <div class="screen screen--hero">
             <div class="hero-panel">
-              <canvas class="chrome-canvas chrome-corner-tl" data-chrome="corner" data-accent="#4F46E5" width="320" height="320"></canvas>
-              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#4F46E5" width="480" height="480"></canvas>
+              <canvas class="chrome-canvas chrome-corner-tl" data-chrome="corner" data-accent="#4F46E5" width="460" height="460"></canvas>
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="hero" data-accent="#4F46E5" width="680" height="680"></canvas>
               <div class="hero-content" style="max-width:860px;">
                 <span class="kicker-pill">Открытый микрофон · StP</span>
                 <h2 class="hero-title">Вопросы и разбор ваших задач</h2>
@@ -2847,8 +2853,8 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
   }
 
   const offscreenGL = document.createElement('canvas');
-  offscreenGL.width = 480;
-  offscreenGL.height = 480;
+  offscreenGL.width = 640;
+  offscreenGL.height = 640;
   let gl = null;
   let glProg = null;
   let glLocs = null;
