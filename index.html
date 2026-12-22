@@ -1514,6 +1514,13 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
 .ph-cap { font-size:12px; color:rgba(255,255,255,0.6); }
 .showcase-media { position:relative; min-height:150px; }
 
+.term { background:#0b0c12; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px 18px; font:500 13px/1.55 ui-monospace, Menlo, Consolas, monospace; color:#CBD5E1; }
+.term-l { margin-bottom:4px; } .t-p { color:#67E8F9; font-weight:700; } .t-c { color:#10B981; font-weight:700; } .t-d { color:#94A3B8; }
+.term-bar { height:6px; border-radius:99px; background:rgba(255,255,255,0.08); margin:12px 0; overflow:hidden; } .term-bar span { display:block; height:100%; background:linear-gradient(90deg,#06B6D4,#10B981); }
+.term-files { display:grid; gap:6px; } .term-f { background:rgba(255,255,255,0.05); border-radius:8px; padding:7px 10px; color:#E2E8F0; }
+.term-f b { display:inline-block; min-width:38px; font-size:10.5px; color:#fff; background:#06B6D4; border-radius:4px; padding:2px 5px; margin-right:8px; text-align:center; }
+.term-ok { margin-top:12px; color:#10B981; font-weight:800; font-family:var(--font-body); font-size:14px; }
+
   </style>
 </head>
 <body>
@@ -2199,30 +2206,30 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <div class="screen">
             <div class="split-screen reveal">
               <div class="story-col">
-                <span class="step-badge">Пример 3 · Вайбкодинг в Codex</span>
-                <h2 class="story-title">Генератор брендовых каруселей StP</h2>
+                <span class="step-badge">Пример 3 · Codex на компьютере</span>
+                <h2 class="story-title">Пакетная обработка исходников на ПК</h2>
                 <div class="accent-bar accent-bar--sm"></div>
-                <p class="story-lead">Мини-инструмент в браузере: SMM вбивает тезисы или замер в дБ и сразу получает серию слайдов для Telegram и VK в едином стиле StP. Попробуйте прямо здесь.</p>
+                <p class="story-lead"><strong>Codex</strong> работает прямо с папкой сырых съёмок на диске: одним запуском нарезает горизонтальные ролики из установочного центра StP в вертикальные 9:16 для Reels, Shorts и VK Клипов, накладывает русские субтитры и логотип StP, сортирует 100+ фото по зонам авто и сжимает под Telegram и VK.</p>
                 <div class="story-points">
-                  <div class="story-point"><span class="point-dot">1</span><div><b>Без ожидания дизайнера:</b> фирменная сетка и цвета зашиты в шаблон.</div></div>
-                  <div class="story-point"><span class="point-dot">2</span><div><b>Календарь рядом:</b> каждая серия сразу встаёт в контент-план недели.</div></div>
+                  <div class="story-point"><span class="point-dot">1</span><div><b>Сырые видео в готовые клипы:</b> автообрезка пауз, кроп 9:16, титры и плашка StP без ручного монтажа каждой серии.</div></div>
+                  <div class="story-point"><span class="point-dot">2</span><div><b>Порядок в папках со съёмок:</b> разбор исходников по моделям авто и зонам (двери, арки, пол, багажник) прямо на жёстком диске.</div></div>
                 </div>
               </div>
               <div class="ui-window">
-                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">Codex · Генератор каруселей StP</div><div class="ui-badge">Живое превью</div></div>
+                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">Codex · Работа с исходниками StP</div><div class="ui-badge">Локально на ПК</div></div>
                 <div class="ui-body">
-                  <div class="smm-gen">
-                    <div>
-                      <label for="smmDb">Замер шума</label>
-                      <input id="smmDb" value="-8 дБ" />
-                      <label for="smmTheses">Тезисы (по строке на слайд)</label>
-                      <textarea id="smmTheses" rows="4">Гул трассы мешает слушать музыку
-Вибродемпфер StP на 4 двери
-Тише уже после одного вечера</textarea>
-                      <div class="smm-themes" id="smmThemes"><button type="button" class="is-active" data-t="dark">Ночь</button><button type="button" data-t="teal">Бирюза</button><button type="button" data-t="warm">Тёплый</button></div>
-                      <button type="button" class="smm-dl" id="smmDl">Скачать серию PNG</button>
+                  <div class="term">
+                    <div class="term-l"><span class="t-p">~/Съемки_StP_Апрель/</span> 42 файла · 18 видео MOV · 24 фото</div>
+                    <div class="term-l"><span class="t-c">$</span> python process_reels.py --crop 9x16 --subs ru --logo stp.png</div>
+                    <div class="term-l t-d">→ ffmpeg: обрезка пауз, кроп 9:16, субтитры, плашка StP</div>
+                    <div class="term-bar"><span style="width:100%"></span></div>
+                    <div class="term-files">
+                      <div class="term-f"><b>MP4</b> reel_01_dveri_9x16_sub.mp4</div>
+                      <div class="term-f"><b>MP4</b> reel_02_arki_9x16_sub.mp4</div>
+                      <div class="term-f"><b>DIR</b> vk_pack_1080p/</div>
+                      <div class="term-f"><b>DIR</b> foto_po_zonam/ двери · арки · пол · багажник</div>
                     </div>
-                    <div class="smm-slides" id="smmSlides"></div>
+                    <div class="term-ok">✓ 42 исходника обработаны за 3 мин</div>
                   </div>
                 </div>
               </div>
@@ -4015,21 +4022,6 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
   requestAnimationFrame(animateChrome);
 })();
 
-(function(){
-  const t=document.getElementById('smmTheses'); if(!t) return;
-  const th={dark:'linear-gradient(160deg,#0f172a,#164e63)',teal:'linear-gradient(160deg,#0e7490,#06B6D4)',warm:'linear-gradient(160deg,#1f2937,#9a3412)'};
-  let cur='dark';
-  function render(){
-    const lines=t.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
-    const db=document.getElementById('smmDb').value||'-6 дБ';
-    const box=document.getElementById('smmSlides');
-    box.innerHTML=lines.map((l,i)=>'<div class="smm-slide" style="background:'+th[cur]+'"><i>StP · '+(i+1)+'/'+lines.length+'</i>'+(i===0?'<span class="smm-db">'+db.replace(/</g,'')+'</span>':'')+'<b>'+l.replace(/</g,'')+'</b><small>stplus.ru · шумоизоляция авто</small></div>').join('');
-  }
-  t.addEventListener('input',render); document.getElementById('smmDb').addEventListener('input',render);
-  document.querySelectorAll('#smmThemes button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.t;document.querySelectorAll('#smmThemes button').forEach(x=>x.classList.toggle('is-active',x===b));render();}));
-  const d=document.getElementById('smmDl'); if(d) d.addEventListener('click',()=>{d.textContent='Серия готова ✓';setTimeout(()=>d.textContent='Скачать серию PNG',2000);});
-  render();
-})();
 
   </script>
 </body>
