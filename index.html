@@ -49,8 +49,11 @@ html, body {
 
 /* Outer centering shell */
 .deck-shell {
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,8 +64,11 @@ html, body {
 /* Strict 16:9 Stage */
 .stage {
   position: relative;
-  width: min(100vw, calc(100vh * 16 / 9));
-  height: min(100vh, calc(100vw * 9 / 16));
+  width: 1440px;
+  height: 810px;
+  flex-shrink: 0;
+  transform: scale(var(--s, 1));
+  transform-origin: center center;
   border-radius: 22px;
   overflow: hidden;
   background: var(--slide-white);
@@ -81,6 +87,8 @@ html, body {
   overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: none;
   background: var(--slide-bg);
   opacity: 0;
@@ -1250,11 +1258,7 @@ html, body {
   font-weight: 700;
 }
 
-@media (max-width: 1024px) {
-  .grid-4, .tools-grid, .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3, .layer-stack, .compare-grid, .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .slide-head, .morph-layout { grid-template-columns: 1fr; }
-}
+
 
   </style>
 </head>
@@ -2302,6 +2306,8 @@ html, body {
   </div>
 
   <script>
+(function(){function fit(){var st=document.getElementById('stage');if(!st)return;var w=window.innerWidth,h=window.innerHeight;var s=Math.min(w/1440,h/810);st.style.setProperty('--s',s);}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,120);});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fit);else fit();})();
 (function () {
   'use strict';
 
