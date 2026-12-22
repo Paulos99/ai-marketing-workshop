@@ -1624,45 +1624,45 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 </div>
               </div>
               <div class="connector-grid" id="s3Connectors">
-                <div class="connector-card is-match" data-roles="design,marketing">
+                <div class="connector-card is-match" data-conn="figma" data-roles="design,marketing">
                   <div class="connector-name">Figma</div>
-                  <span class="connector-role">Дизайн · Маркетинг</span>
-                  <p class="connector-desc">Массовые ресайзы баннеров StP, подстановка текстов линеек и быстрый перенос в HTML.</p>
+                  <span class="connector-role">Макеты и визуал</span>
+                  <p class="connector-desc">Общая работа с макетами StP: быстрая подстановка текстов, ресайзы под каналы и перенос в веб.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="sheets" data-roles="marketing,mp,cmo">
                   <div class="connector-name">Google Sheets / Excel</div>
-                  <span class="connector-role">Все отчёты и SKU</span>
-                  <p class="connector-desc">Автосводки по рекламе, контроль маржи и остатков по артикулам, сценарии бюджета на сезон.</p>
+                  <span class="connector-role">Таблицы и отчёты</span>
+                  <p class="connector-desc">Автосборка регулярных отчётов отдела, проверка цифр, сверка прайсов и сводки без ручной копипасты.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="design,marketing,cmo">
+                <div class="connector-card is-match" data-conn="notion" data-roles="design,marketing,cmo">
                   <div class="connector-name">Notion</div>
                   <span class="connector-role">База знаний StP</span>
-                  <p class="connector-desc">Хранение шаблонов запросов, брифов по линейкам, регламентов и итогов планёрок.</p>
+                  <p class="connector-desc">Единое хранилище брифов, шаблонов удачных запросов, стандартов линеек и итогов встреч отдела.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="telegram" data-roles="marketing,mp,cmo">
                   <div class="connector-name">Telegram</div>
                   <span class="connector-role">Канал и уведомления</span>
-                  <p class="connector-desc">Черновики постов для автовладельцев, утренние сводки продаж и сигналы по просадкам.</p>
+                  <p class="connector-desc">Подготовка контента для аудитории, быстрые командные сводки и автоматические сигналы по важным событиям.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="marketing,cmo">
+                <div class="connector-card is-match" data-conn="mail" data-roles="marketing,cmo">
                   <div class="connector-name">Почта</div>
                   <span class="connector-role">Дилеры и партнёры</span>
-                  <p class="connector-desc">Рассылки установочным центрам и дилерам, разбор переписок и контроль договорённостей.</p>
+                  <p class="connector-desc">Подготовка писем дилерам и установочным центрам, быстрый разбор переписок и фиксация договорённостей.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="mp,design">
+                <div class="connector-card is-match" data-conn="mp" data-roles="mp,design">
                   <div class="connector-name">WB и Ozon</div>
-                  <span class="connector-role">Карточки и отзывы</span>
-                  <p class="connector-desc">Разбор отзывов и вопросов автовладельцев, обновление карточек, контроль акций и остатков.</p>
+                  <span class="connector-role">Витрина маркетплейсов</span>
+                  <p class="connector-desc">Полный цикл работы с товарами StP на площадках: от инфографики и описаний до отзывов и остатков.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="marketing,cmo">
+                <div class="connector-card is-match" data-conn="crm" data-roles="marketing,cmo">
                   <div class="connector-name">CRM</div>
-                  <span class="connector-role">Заявки и дилеры</span>
-                  <p class="connector-desc">Связка рекламных кампаний с реальными заказами и поиск потерь на этапах воронки.</p>
+                  <span class="connector-role">Заявки и продажи</span>
+                  <p class="connector-desc">Связка маркетинговых активностей с реальными заявками дилеров и прозрачная картина по воронке.</p>
                 </div>
-                <div class="connector-card is-match" data-roles="design,marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="files" data-roles="design,marketing,mp,cmo">
                   <div class="connector-name">Файлы и браузер</div>
-                  <span class="connector-role">Любая рутина</span>
-                  <p class="connector-desc">Сортировка фото комплектов, обработка прайсов и сбор открытых данных с сайтов конкурентов.</p>
+                  <span class="connector-role">Ежедневная рутина</span>
+                  <p class="connector-desc">Пакетная работа с папками, документами, фото и открытыми страницами сайтов без ручного перебора.</p>
                 </div>
               </div>
             </div>
@@ -3109,6 +3109,53 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
   });
 
   /* ==================== SLIDE 3: CONNECTORS FILTER ==================== */
+  const s3ConnectorCopy = {
+    figma: {
+      all: { tag: 'Макеты и визуал', desc: 'Общая работа с макетами StP: быстрая подстановка текстов, ресайзы под каналы и перенос в веб.' },
+      design: { tag: 'Ресайзы и макеты', desc: 'Серии ресайзов баннеров StP под соцсети, сайт и дилеров, сборка компонентных шаблонов и перенос в HTML.' },
+      marketing: { tag: 'Офферы в шаблонах', desc: 'Быстрая подстановка новых заголовков акций и текстов линеек в готовые шаблоны без ожидания правок.' }
+    },
+    sheets: {
+      all: { tag: 'Таблицы и отчёты', desc: 'Автосборка регулярных отчётов отдела, проверка цифр, сверка прайсов и сводки без ручной копипасты.' },
+      marketing: { tag: 'Аналитика кампаний', desc: 'Автосводки по рекламе, стоимости заявки и отдаче каналов с автоматической очисткой выгрузок.' },
+      mp: { tag: 'Цены, маржа и SKU', desc: 'Контроль цен, комиссий площадок, маржи и остатков по каждому комплекту шумоизоляции StP.' },
+      cmo: { tag: 'Бюджет и KPI', desc: 'Сводный управленческий дашборд по каналам, расчёт сценариев бюджета на сезонный пик и контроль ДРР.' }
+    },
+    notion: {
+      all: { tag: 'База знаний StP', desc: 'Единое хранилище брифов, шаблонов удачных запросов, стандартов линеек и итогов встреч отдела.' },
+      design: { tag: 'Брифы и брендбук', desc: 'Брендбук StP, визуальные референсы линеек, ТЗ на креативы и библиотека проверенных промптов.' },
+      marketing: { tag: 'Контент и запуски', desc: 'Медиапланы, брифы на рекламные акции, позиционирование линеек и чек-листы запусков.' },
+      cmo: { tag: 'Регламенты и планёрки', desc: 'Итоги еженедельных планёрок, контроль поручений отдела, правила работы с ИИ и стандарты качества.' }
+    },
+    telegram: {
+      all: { tag: 'Канал и уведомления', desc: 'Подготовка контента для аудитории, быстрые командные сводки и автоматические сигналы по важным событиям.' },
+      marketing: { tag: 'Контент для аудитории', desc: 'Черновики постов для автовладельцев, адаптация текстов под акции и разбор реакций подписчиков.' },
+      mp: { tag: 'Сигналы по продажам', desc: 'Утренние сводки заказов WB/Ozon и мгновенные оповещения, если популярный комплект заканчивается.' },
+      cmo: { tag: 'Дайджест директора', desc: 'Короткая утренняя сводка по выручке, маркетплейсам, дилерам и резким отклонениям от плана.' }
+    },
+    mail: {
+      all: { tag: 'Дилеры и партнёры', desc: 'Подготовка писем дилерам и установочным центрам, быстрый разбор переписок и фиксация договорённостей.' },
+      marketing: { tag: 'Рассылки и акции', desc: 'Серии писем дилерам и установочным центрам о новинках StP, акциях и сезонных предложениях.' },
+      cmo: { tag: 'Ключевые партнёры', desc: 'Быстрый разбор длинных переписок с крупными дилерами, выжимка сути и контроль договорённостей.' }
+    },
+    mp: {
+      all: { tag: 'Витрина маркетплейсов', desc: 'Полный цикл работы с товарами StP на площадках: от инфографики и описаний до отзывов и остатков.' },
+      design: { tag: 'Инфографика карточек', desc: 'Серии слайдов для карточек комплектов StP, вынос ключевых свойств и проверка читаемости на телефоне.' },
+      mp: { tag: 'Карточки и отзывы', desc: 'Разбор сотен отзывов и вопросов автовладельцев, SEO-обновление карточек, контроль акций и остатков.' }
+    },
+    crm: {
+      all: { tag: 'Заявки и продажи', desc: 'Связка маркетинговых активностей с реальными заявками дилеров и прозрачная картина по воронке.' },
+      marketing: { tag: 'Воронка и лиды', desc: 'Связка рекламных объявлений с реальными заявками и поиск этапов, на которых теряются обращения.' },
+      cmo: { tag: 'Окупаемость каналов', desc: 'Контроль конверсии из рекламы в отгрузки дилерам и оценка реального эффекта маркетинговых акций.' }
+    },
+    files: {
+      all: { tag: 'Ежедневная рутина', desc: 'Пакетная работа с папками, документами, фото и открытыми страницами сайтов без ручного перебора.' },
+      design: { tag: 'Фото и ассеты', desc: 'Сортировка папок с фото материалов StP, пакетное переименование исходников и сбор референсов.' },
+      marketing: { tag: 'Конкуренты и материалы', desc: 'Сбор открытых данных с сайтов конкурентов, разбор PDF-каталогов и подготовка текстов под запуски.' },
+      mp: { tag: 'Прайсы и выгрузки', desc: 'Быстрая обработка таблиц кабинетов, чистка прайсов и сверка карточек конкурентов на WB и Ozon.' },
+      cmo: { tag: 'Сводки и презентации', desc: 'Сборка управленческих отчётов из разрозненных файлов и подготовка материалов для руководства.' }
+    }
+  };
   document.querySelectorAll('#s3RoleFilter .pill-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       const role = btn.getAttribute('data-role');
@@ -3118,6 +3165,15 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
         const match = role === 'all' || roles.includes(role);
         card.classList.toggle('is-match', match);
         card.classList.toggle('is-dim', !match);
+        const conn = card.getAttribute('data-conn');
+        const copyMap = s3ConnectorCopy[conn];
+        if (copyMap) {
+          const item = (match && copyMap[role]) ? copyMap[role] : copyMap.all;
+          const roleEl = card.querySelector('.connector-role');
+          const descEl = card.querySelector('.connector-desc');
+          if (roleEl) roleEl.textContent = item.tag;
+          if (descEl) descEl.textContent = item.desc;
+        }
       });
     });
   });
