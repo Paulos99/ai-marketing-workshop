@@ -135,11 +135,13 @@ html.booting .stage { opacity: 0; }
 .slide[data-slide="4"]  { --accent: #10B981; --accent-soft: rgba(16, 185, 129, 0.13); --accent-glow: rgba(16, 185, 129, 0.34); }
 .slide[data-slide="5"]  { --accent: #EC4899; --accent-soft: rgba(236, 72, 153, 0.13); --accent-glow: rgba(236, 72, 153, 0.34); }
 .slide[data-slide="6"]  { --accent: #F97316; --accent-soft: rgba(249, 115, 22, 0.13); --accent-glow: rgba(249, 115, 22, 0.34); }
-.slide[data-slide="7"]  { --accent: #7C3AED; --accent-soft: rgba(124, 58, 237, 0.13); --accent-glow: rgba(124, 58, 237, 0.34); }
-.slide[data-slide="8"]  { --accent: #D97706; --accent-soft: rgba(217, 119, 6, 0.13);  --accent-glow: rgba(217, 119, 6, 0.34); }
-.slide[data-slide="9"]  { --accent: #0284C7; --accent-soft: rgba(2, 132, 199, 0.13);  --accent-glow: rgba(2, 132, 199, 0.34); }
-.slide[data-slide="10"] { --accent: #14B8A6; --accent-soft: rgba(20, 184, 166, 0.13); --accent-glow: rgba(20, 184, 166, 0.34); }
-.slide[data-slide="11"] { --accent: #4F46E5; --accent-soft: rgba(79, 70, 229, 0.13);  --accent-glow: rgba(79, 70, 229, 0.34); }
+.slide[data-slide="7"]  { --accent: #06B6D4; --accent-soft: rgba(6, 182, 212, 0.13); --accent-glow: rgba(6, 182, 212, 0.34); }
+.slide[data-slide="8"]  { --accent: #7C3AED; --accent-soft: rgba(124, 58, 237, 0.13); --accent-glow: rgba(124, 58, 237, 0.34); }
+.slide[data-slide="9"]  { --accent: #D97706; --accent-soft: rgba(217, 119, 6, 0.13);  --accent-glow: rgba(217, 119, 6, 0.34); }
+.slide[data-slide="10"]  { --accent: #0284C7; --accent-soft: rgba(2, 132, 199, 0.13);  --accent-glow: rgba(2, 132, 199, 0.34); }
+.slide[data-slide="11"] { --accent: #14B8A6; --accent-soft: rgba(20, 184, 166, 0.13); --accent-glow: rgba(20, 184, 166, 0.34); }
+.slide[data-slide="13"] { --accent: #F59E0B; --accent-soft: rgba(245, 158, 11, 0.13); --accent-glow: rgba(245, 158, 11, 0.34); }
+.slide[data-slide="12"] { --accent: #4F46E5; --accent-soft: rgba(79, 70, 229, 0.13);  --accent-glow: rgba(79, 70, 229, 0.34); }
 
 .slide-flow {
   position: relative;
@@ -1487,6 +1489,31 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
 .s9-dl { flex: none; text-decoration: none; padding: 7px 12px; border-radius: 999px; background: #fff; color: #111114; font: 700 12px/1 var(--font-body); }
 .s9-dl:hover { background: #7DD3FC; }
 
+.grid-roles5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.grid-roles5 .dark-card { padding: 20px 18px; }
+.grid-roles5 .card-title--lg { font-size: 22px; }
+.grid-roles5 .card-text { font-size: 13.5px; line-height: 1.45; }
+.smm-gen { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 16px; }
+.smm-gen label { display:block; font-size:12px; font-weight:700; color:#64748B; margin:0 0 4px; }
+.smm-gen input, .smm-gen textarea { width:100%; box-sizing:border-box; border:1px solid #E2E8F0; border-radius:10px; padding:8px 10px; font:500 13px/1.4 var(--font-body); margin-bottom:10px; }
+.smm-themes { display:flex; gap:6px; margin-bottom:10px; }
+.smm-themes button { border:1px solid #E2E8F0; background:#fff; border-radius:999px; padding:6px 10px; font:700 12px/1 var(--font-body); cursor:pointer; }
+.smm-themes button.is-active { background:#06B6D4; color:#fff; border-color:#06B6D4; }
+.smm-slides { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.smm-slide { aspect-ratio: 3/4.4; border-radius:12px; padding:12px; color:#fff; display:flex; flex-direction:column; justify-content:space-between; background:linear-gradient(160deg,#0f172a,#164e63); position:relative; overflow:hidden; }
+.smm-slide b { overflow-wrap:anywhere; hyphens:auto; font: 800 11px/1.2 var(--font-display, var(--font-body)); text-transform:uppercase; }
+.smm-slide small { font-size:10.5px; opacity:.8; }
+.smm-slide .smm-db { font: 900 22px/1 var(--font-body); color:#67E8F9; }
+.smm-slide i { font-style:normal; font-size:10px; font-weight:800; letter-spacing:.06em; opacity:.7; }
+.smm-dl { margin-top:10px; border:0; border-radius:999px; padding:9px 16px; background:#06B6D4; color:#fff; font:700 13px/1 var(--font-body); cursor:pointer; }
+.thanks-title { font-size: 84px !important; line-height: 1.02; }
+.thanks-sign { margin-top: 34px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; color: rgba(255,255,255,0.75); font-size: 15px; font-weight:600; }
+
+.ph-box { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08), transparent 60%), #15161c; border:1.5px dashed rgba(255,255,255,0.22); border-radius:inherit; color:rgba(255,255,255,0.55); text-align:center; padding:12px; }
+.ph-badge { font:800 12px/1 var(--font-body); letter-spacing:.06em; color:#fff; background:var(--accent); padding:7px 12px; border-radius:999px; }
+.ph-cap { font-size:12px; color:rgba(255,255,255,0.6); }
+.showcase-media { position:relative; min-height:150px; }
+
   </style>
 </head>
 <body>
@@ -1515,7 +1542,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 <div class="accent-bar"></div>
                 <p class="hero-subtitle">Как отделу маркетинга <strong>StP (автомобильная шумоизоляция)</strong> убрать ручную рутину и перейти на понятную связку <strong>ChatGPT + Codex</strong> для каждой роли в команде.</p>
                 <div class="hero-meta-row">
-                  <div class="hero-chip"><b>4 роли отдела StP</b> в одном разборе</div>
+                  <div class="hero-chip"><b>5 ролей отдела StP</b> в одном разборе</div>
                   <div class="hero-chip"><b>Единый стек:</b> ChatGPT + Codex</div>
                   <div class="hero-chip"><b>60 минут</b> чистой практики</div>
                 </div>
@@ -1527,13 +1554,13 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
           <div class="screen screen--alt">
             <div class="screen-head reveal">
               <span class="kicker-pill kicker-pill--soft">Карта воркшопа StP</span>
-              <h2 class="screen-title">Четыре роли отдела и их точки роста</h2>
+              <h2 class="screen-title">Пять ролей отдела и их точки роста</h2>
               <p class="screen-lead">Нажмите на любую карточку, чтобы сразу перейти к примерам и экранам под задачи автомобильной шумоизоляции.</p>
             </div>
-            <div class="grid-2 reveal" style="--delay:80ms;">
+            <div class="grid-roles5 reveal" style="--delay:80ms;">
               <article class="dark-card dark-card--clickable" data-jump="4" style="--accent:#10B981;--accent-glow:rgba(16,185,129,0.35);">
                 <span class="card-tag">01 · Карточки и отзывы</span>
-                <h3 class="card-title card-title--lg">Менеджер маркетплейсов</h3>
+                <h3 class="card-title card-title--lg">Менеджер МП</h3>
                 <p class="card-text">SEO-карточки комплектов и вибродемпферов на WB и Ozon в ChatGPT, разбор сотен вопросов автовладельцев и контроль цен, маржи и остатков через Codex.</p>
               </article>
               <article class="dark-card dark-card--clickable" data-jump="5" style="--accent:#EC4899;--accent-glow:rgba(236,72,153,0.35);">
@@ -1546,9 +1573,14 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 <h3 class="card-title card-title--lg">Маркетологи</h3>
                 <p class="card-text">Мониторинг конкурентов, контент-план и промо-материалы дилерам в ChatGPT, сводки по линейкам и калькулятор расхода листов на авто в Codex.</p>
               </article>
-              <article class="dark-card dark-card--clickable" data-jump="7" style="--accent:#7C3AED;--accent-glow:rgba(124,58,237,0.35);">
-                <span class="card-tag">04 · Дашборды и бюджет</span>
-                <h3 class="card-title card-title--lg">Директор по маркетингу</h3>
+              <article class="dark-card dark-card--clickable" data-jump="7" style="--accent:#06B6D4;--accent-glow:rgba(6,182,212,0.35);">
+                <span class="card-tag">04 · Соцсети и комьюнити</span>
+                <h3 class="card-title card-title--lg">SMM</h3>
+                <p class="card-text">Сценарии Reels и VK Клипов, рубрикатор постов, ответы автовладельцам в комментариях и генератор каруселей StP в Codex.</p>
+              </article>
+              <article class="dark-card dark-card--clickable" data-jump="8" style="--accent:#7C3AED;--accent-glow:rgba(124,58,237,0.35);">
+                <span class="card-tag">05 · Дашборды и бюджет</span>
+                <h3 class="card-title card-title--lg">Директор ОМ</h3>
                 <p class="card-text">Понятные дашборды по маркетплейсам, дилерам и бренд-активностям без ожидания программистов, сценарии бюджета на сезонный пик, GEO-анализ и стратегия StP.</p>
               </article>
             </div>
@@ -1890,26 +1922,27 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                   <button type="button" class="pill-tab" data-role="design">Дизайн</button>
                   <button type="button" class="pill-tab" data-role="marketing">Маркетинг</button>
                   <button type="button" class="pill-tab" data-role="mp">Маркетплейсы</button>
+                  <button type="button" class="pill-tab" data-role="smm">SMM</button>
                   <button type="button" class="pill-tab" data-role="cmo">Директор</button>
                 </div>
               </div>
               <div class="connector-grid" id="s3Connectors">
-                <div class="connector-card is-match" data-conn="figma" data-roles="design,marketing">
+                <div class="connector-card is-match" data-conn="figma" data-roles="design,marketing,smm">
                   <div class="connector-name">Figma</div>
                   <span class="connector-role">Макеты и визуал</span>
                   <p class="connector-desc">Общая работа с макетами StP: быстрая подстановка текстов, ресайзы под каналы и перенос в веб.</p>
                 </div>
-                <div class="connector-card is-match" data-conn="sheets" data-roles="marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="sheets" data-roles="marketing,mp,cmo,smm">
                   <div class="connector-name">Google Sheets / Excel</div>
                   <span class="connector-role">Таблицы и отчёты</span>
                   <p class="connector-desc">Автосборка регулярных отчётов отдела, проверка цифр, сверка прайсов и сводки без ручной копипасты.</p>
                 </div>
-                <div class="connector-card is-match" data-conn="notion" data-roles="design,marketing,cmo">
+                <div class="connector-card is-match" data-conn="notion" data-roles="design,marketing,cmo,smm">
                   <div class="connector-name">Notion</div>
                   <span class="connector-role">База знаний StP</span>
                   <p class="connector-desc">Единое хранилище брифов, шаблонов удачных запросов, стандартов линеек и итогов встреч отдела.</p>
                 </div>
-                <div class="connector-card is-match" data-conn="telegram" data-roles="marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="telegram" data-roles="marketing,mp,cmo,smm">
                   <div class="connector-name">Telegram</div>
                   <span class="connector-role">Канал и уведомления</span>
                   <p class="connector-desc">Подготовка контента для аудитории, быстрые командные сводки и автоматические сигналы по важным событиям.</p>
@@ -1929,7 +1962,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                   <span class="connector-role">Заявки и продажи</span>
                   <p class="connector-desc">Связка маркетинговых активностей с реальными заявками дилеров и прозрачная картина по воронке.</p>
                 </div>
-                <div class="connector-card is-match" data-conn="files" data-roles="design,marketing,mp,cmo">
+                <div class="connector-card is-match" data-conn="files" data-roles="design,marketing,mp,cmo,smm">
                   <div class="connector-name">Файлы и браузер</div>
                   <span class="connector-role">Ежедневная рутина</span>
                   <p class="connector-desc">Пакетная работа с папками, документами, фото и открытыми страницами сайтов без ручного перебора.</p>
@@ -1987,10 +2020,9 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                     <span class="file-pill">2.3 мм · 10 листов</span>
                   </div>
                   <div class="showcase-grid">
-                    <div class="showcase-card" data-lightbox="assets/mp-card-cover.jpg" data-caption="Слайд 1 карточки WB/Ozon · Комплект StP на 4 двери · 10 листов · Монтаж без фена">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--portrait">
-                        <img src="assets/mp-card-cover.jpg" alt="Шаблон обложки карточки StP на WB и Ozon" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">3:4 · WB / OZON</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                         <div class="visual-badges-top">
                           <span class="visual-pill visual-pill--accent">Хит StP</span>
                           <span class="visual-pill">Без фена</span>
@@ -2001,10 +2033,9 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                         </div>
                       </div>
                     </div>
-                    <div class="showcase-card" data-lightbox="assets/mp-card-infographic.jpg" data-caption="Слайд 2 инфографики WB/Ozon · Схема 3 слоёв защиты двери · снижение шума до -6 дБ">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--portrait">
-                        <img src="assets/mp-card-infographic.jpg" alt="Шаблон инфографики 3 слоёв шумоизоляции StP" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">3:4 · WB / OZON</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                         <div class="visual-badges-top">
                           <span class="visual-pill visual-pill--accent">3 слоя защиты</span>
                           <span class="visual-pill">-6 дБ шума</span>
@@ -2135,20 +2166,18 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                     Помести упаковку комплекта StP Aero на тёмный студийный подиум с мягким контровым светом, сделай вариант в чистом установочном центре и вариант с макро-фактурой слоёв фольги и мастики.
                   </div>
                   <div class="showcase-grid">
-                    <div class="showcase-card" data-lightbox="assets/design-studio-stp.jpg" data-caption="Сцена A · Тёмная студийная фотоподача комплекта StP с контровым светом">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--studio">
-                        <img src="assets/design-studio-stp.jpg" alt="Студийная концепция упаковки и листов StP" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">16:9 · СТУДИЙНЫЙ МАКЕТ</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                       </div>
                       <div class="showcase-caption">
                         <span class="showcase-caption-tag">Сцена A · Тёмная студия</span>
                         <span class="showcase-caption-title">Контровой свет и подиум под главный макет</span>
                       </div>
                     </div>
-                    <div class="showcase-card" data-lightbox="assets/design-macro-layers.jpg" data-caption="Сцена B · Макро-визуал слоёв фольги, мастики и акустической пены StP">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--studio">
-                        <img src="assets/design-macro-layers.jpg" alt="Макро-визуал 3 слоёв материала StP" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">16:9 · СТУДИЙНЫЙ МАКЕТ</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                       </div>
                       <div class="showcase-caption">
                         <span class="showcase-caption-tag">Сцена B · Макро слоёв</span>
@@ -2278,20 +2307,18 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 </div>
                 <div class="ui-body">
                   <div class="showcase-grid">
-                    <div class="showcase-card" data-lightbox="assets/marketing-highway-silence.jpg" data-caption="Визуал для соцсетей и сайта StP · Тишина на трассе 110 км/ч">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--wide">
-                        <img src="assets/marketing-highway-silence.jpg" alt="Визуал для соцсетей и сайта StP про тишину на трассе" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">16:9 · СОЦСЕТИ И ДИЛЕРЫ</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                       </div>
                       <div class="showcase-caption">
                         <span class="showcase-caption-tag">Соцсети и сайт</span>
                         <span class="showcase-caption-title">Тишина на трассе 110 км/ч · контент автовладельцам</span>
                       </div>
                     </div>
-                    <div class="showcase-card" data-lightbox="assets/marketing-dealer-promo.jpg" data-caption="Промо-материал для дилеров и установочных центров · Комплекты StP">
+                    <div class="showcase-card">
                       <div class="showcase-media showcase-media--wide">
-                        <img src="assets/marketing-dealer-promo.jpg" alt="Промо-материал для дилеров и установочных центров StP" loading="eager" />
-                        <span class="showcase-zoom">Увеличить</span>
+                        <div class="ph-box"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span class="ph-badge">16:9 · СОЦСЕТИ И ДИЛЕРЫ</span><span class="ph-cap">Пример макета StP · подставьте фото продукта</span></div>
                       </div>
                       <div class="showcase-caption">
                         <span class="showcase-caption-tag">Дилеры и центры</span>
@@ -2400,8 +2427,119 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
         </div>
       </section>
 
+      <!-- ==================== SLIDE 7: SMM (4 screens) ==================== -->
+      <section class="slide" data-slide="7" aria-label="Слайд 7: SMM">
+        <div class="slide-flow">
+          <div class="screen screen--hero">
+            <div class="hero-panel">
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="ring" data-accent="#06B6D4" width="680" height="680"></canvas>
+              <div class="hero-content">
+                <span class="kicker-pill">Роль 04 · SMM StP</span>
+                <h2 class="hero-title">SMM</h2>
+                <div class="accent-bar"></div>
+                <p class="hero-subtitle">Меньше времени на поиск идей и ручные ответы в комментариях. Больше времени на <strong>живые ролики про тишину в салоне</strong> и общение с автовладельцами. Всё на связке ChatGPT + Codex + коннекторы.</p>
+                <div class="hero-meta-row">
+                  <div class="hero-chip"><b>ChatGPT:</b> сценарии Reels и VK Клипов</div>
+                  <div class="hero-chip"><b>Агент:</b> посты и рубрикатор</div>
+                  <div class="hero-chip"><b>Коннекторы:</b> комьюнити и комментарии</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen">
+            <div class="split-screen reveal">
+              <div class="story-col">
+                <span class="step-badge">Пример 1 · ChatGPT</span>
+                <h2 class="story-title">Контент-план, посты и сценарии коротких роликов</h2>
+                <div class="accent-bar accent-bar--sm"></div>
+                <p class="story-lead">Из одного инфоповода <strong>ChatGPT</strong> делает хуки на 3 секунды, раскадровку «до/после» в салоне и версии поста под Telegram и VK в живом тоне StP.</p>
+                <div class="story-points">
+                  <div class="story-point"><span class="point-dot">1</span><div><b>Хуки, которые досматривают:</b> «Слышите этот гул на 110 км/ч? Через 10 секунд его не будет».</div></div>
+                  <div class="story-point"><span class="point-dot">2</span><div><b>Один повод, два канала:</b> подробный разбор в Telegram и короткий пост с опросом во VK.</div></div>
+                </div>
+              </div>
+              <div class="ui-window">
+                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">ChatGPT · Сценарий Reels / Shorts / VK Клипы</div><div class="ui-badge">15 секунд</div></div>
+                <div class="ui-body">
+                  <div class="agent-steps">
+                    <div class="agent-step"><span class="agent-check">0с</span> Хук: шумомер в салоне показывает 72 дБ на трассе, водитель морщится</div>
+                    <div class="agent-step"><span class="agent-check">3с</span> Снимаем обшивку двери, клеим вибродемпфер StP, прокатываем валиком</div>
+                    <div class="agent-step"><span class="agent-check">9с</span> «После»: тот же участок трассы, шумомер 64 дБ, слышно музыку</div>
+                    <div class="agent-step"><span class="agent-check">13с</span> Финал: «Комплект на 4 двери за один вечер. Ссылка в профиле»</div>
+                    <div class="agent-step"><span class="agent-check">TG</span> Пост: 5 причин, почему гудят арки, и что с этим делать за выходные</div>
+                    <div class="agent-step"><span class="agent-check">VK</span> Опрос: что раздражает больше всего, гул шин, скрип панели или дребезг колонок?</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen">
+            <div class="split-screen reveal">
+              <div class="story-col">
+                <span class="step-badge">Пример 2 · Агент + коннекторы</span>
+                <h2 class="story-title">Мониторинг комментариев, автоклубов и инфоповодов</h2>
+                <div class="accent-bar accent-bar--sm"></div>
+                <p class="story-lead">Агент через коннекторы <strong>Telegram, VK и браузер, Notion</strong> собирает вопросы под постами и обсуждения в автоклубах, предлагает темы на неделю и пишет черновики ответов.</p>
+                <div class="story-points">
+                  <div class="story-point"><span class="point-dot">1</span><div><b>Ничего не теряется:</b> все вопросы автовладельцев в одной сводке с частотой.</div></div>
+                  <div class="story-point"><span class="point-dot">2</span><div><b>Человек решает:</b> SMM только утверждает или правит ответ, агент сам ничего не публикует.</div></div>
+                </div>
+              </div>
+              <div class="ui-window">
+                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">Агент · Сводка комьюнити StP за неделю</div><div class="ui-badge">TG + VK + Notion</div></div>
+                <div class="ui-body">
+                  <div class="agent-steps">
+                    <div class="agent-step"><span class="agent-check">✓</span> Прочитал 214 комментариев в Telegram и VK, 3 ветки в автоклубах</div>
+                    <div class="agent-step"><span class="agent-check">18</span> «Сколько листов нужно на 4 двери кроссовера?» → черновик ответа с калькулятором</div>
+                    <div class="agent-step"><span class="agent-check">11</span> «Не отвалится ли зимой?» → ответ про клеевой слой и тесты на морозе</div>
+                    <div class="agent-step"><span class="agent-check">7</span> «Можно ли клеить самому?» → ссылка на видеоинструкцию StP</div>
+                    <div class="agent-step"><span class="agent-check">💡</span> Темы недели: зимний гул шипов, скрип торпеды на морозе, тишина для автозвука</div>
+                    <div class="agent-step"><span class="agent-check">N</span> Ответы и темы сохранены в Notion и ждут утверждения SMM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen">
+            <div class="split-screen reveal">
+              <div class="story-col">
+                <span class="step-badge">Пример 3 · Вайбкодинг в Codex</span>
+                <h2 class="story-title">Генератор брендовых каруселей StP</h2>
+                <div class="accent-bar accent-bar--sm"></div>
+                <p class="story-lead">Мини-инструмент в браузере: SMM вбивает тезисы или замер в дБ и сразу получает серию слайдов для Telegram и VK в едином стиле StP. Попробуйте прямо здесь.</p>
+                <div class="story-points">
+                  <div class="story-point"><span class="point-dot">1</span><div><b>Без ожидания дизайнера:</b> фирменная сетка и цвета зашиты в шаблон.</div></div>
+                  <div class="story-point"><span class="point-dot">2</span><div><b>Календарь рядом:</b> каждая серия сразу встаёт в контент-план недели.</div></div>
+                </div>
+              </div>
+              <div class="ui-window">
+                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">Codex · Генератор каруселей StP</div><div class="ui-badge">Живое превью</div></div>
+                <div class="ui-body">
+                  <div class="smm-gen">
+                    <div>
+                      <label for="smmDb">Замер шума</label>
+                      <input id="smmDb" value="-8 дБ" />
+                      <label for="smmTheses">Тезисы (по строке на слайд)</label>
+                      <textarea id="smmTheses" rows="4">Гул трассы мешает слушать музыку
+Вибродемпфер StP на 4 двери
+Тише уже после одного вечера</textarea>
+                      <div class="smm-themes" id="smmThemes"><button type="button" class="is-active" data-t="dark">Ночь</button><button type="button" data-t="teal">Бирюза</button><button type="button" data-t="warm">Тёплый</button></div>
+                      <button type="button" class="smm-dl" id="smmDl">Скачать серию PNG</button>
+                    </div>
+                    <div class="smm-slides" id="smmSlides"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== SLIDE 7: CMO / MARKETING DIRECTOR (4 screens) ==================== -->
-      <section class="slide" data-slide="7" aria-label="Слайд 7: Директор по маркетингу">
+      <section class="slide" data-slide="8" aria-label="Слайд 8: Директор по маркетингу">
         <div class="slide-flow">
           <!-- Screen 7.1: Hero -->
           <div class="screen screen--hero">
@@ -2549,7 +2687,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
       </section>
 
       <!-- ==================== SLIDE 8: HOW TO BRIEF AI (3 screens) ==================== -->
-      <section class="slide" data-slide="8" aria-label="Слайд 8: Как ставить задачу ИИ">
+      <section class="slide" data-slide="9" aria-label="Слайд 9: Как ставить задачу ИИ">
         <div class="slide-flow">
           <!-- Screen 8.1: 4-part formula -->
           <div class="screen screen--hero">
@@ -2646,7 +2784,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
       </section>
 
       <!-- ==================== SLIDE 9: LIVE DEMO IN 5 MIN (3 screens) ==================== -->
-      <section class="slide" data-slide="9" aria-label="Слайд 9: Живое демо за 5 минут">
+      <section class="slide" data-slide="10" aria-label="Слайд 10: Живое демо за 5 минут">
         <div class="slide-flow">
           <!-- Screen 9.1: Hero -->
           <div class="screen screen--hero">
@@ -2745,7 +2883,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
       </section>
 
       <!-- ==================== SLIDE 10: EVERYDAY LIFE (4 screens) ==================== -->
-      <section class="slide" data-slide="10" aria-label="Слайд 10: ИИ для обычной жизни">
+      <section class="slide" data-slide="11" aria-label="Слайд 11: ИИ для обычной жизни">
         <div class="slide-flow">
           <!-- Screen 10.1: Hero -->
           <div class="screen screen--hero">
@@ -2872,7 +3010,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
       </section>
 
       <!-- ==================== SLIDE 11: SUMMARY & Q&A (3 screens) ==================== -->
-      <section class="slide" data-slide="11" aria-label="Слайд 11: Итоги и вопросы">
+      <section class="slide" data-slide="12" aria-label="Слайд 12: Итоги и вопросы">
         <div class="slide-flow">
           <!-- Screen 11.1: 3 Key Takeaways -->
           <div class="screen">
@@ -2951,12 +3089,34 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 <div class="jump-grid">
                   <button type="button" class="jump-pill" data-jump="2">Чат / Агент / Вайбкодинг</button>
                   <button type="button" class="jump-pill" data-jump="3">Единый стек</button>
-                  <button type="button" class="jump-pill" data-jump="4">Дизайнеры</button>
-                  <button type="button" class="jump-pill" data-jump="5">Маркетологи</button>
-                  <button type="button" class="jump-pill" data-jump="6">Маркетплейсы</button>
-                  <button type="button" class="jump-pill" data-jump="7">Директор</button>
-                  <button type="button" class="jump-pill" data-jump="9">Живое демо</button>
+                  <button type="button" class="jump-pill" data-jump="4">Менеджер МП</button>
+                  <button type="button" class="jump-pill" data-jump="5">Дизайнеры</button>
+                  <button type="button" class="jump-pill" data-jump="6">Маркетологи</button>
+                  <button type="button" class="jump-pill" data-jump="7">SMM</button>
+                  <button type="button" class="jump-pill" data-jump="8">Директор</button>
+                  <button type="button" class="jump-pill" data-jump="10">Живое демо</button>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 13: THANK YOU (1 screen) ==================== -->
+      <section class="slide" data-slide="13" aria-label="Слайд 13: Спасибо">
+        <div class="slide-flow">
+          <div class="screen screen--hero">
+            <div class="hero-panel">
+              <canvas class="chrome-canvas chrome-corner-br" data-chrome="cluster" data-accent="#F59E0B" width="680" height="680"></canvas>
+              <div class="hero-content">
+                <span class="kicker-pill">Финал воркшопа</span>
+                <h2 class="hero-title thanks-title">Спасибо, команда StP!</h2>
+                <div class="accent-bar"></div>
+                <p class="hero-subtitle">Не нужно осваивать всё сразу. Возьмите <strong>одну свою рутинную задачу</strong> уже на этой неделе и попробуйте решить её с ChatGPT или Codex. Дальше инструмент начнёт экономить вам часы сам.</p>
+                <div class="hero-meta-row">
+                  <div class="hero-chip"><b>Ссылку на презентацию и файлы для тестов</b> забирайте в чате</div>
+                </div>
+                <div class="thanks-sign">Павел Анцибор · Отдел маркетинга StP Стандартпласт</div>
               </div>
             </div>
           </div>
@@ -3434,23 +3594,27 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
   const s3ConnectorCopy = {
     figma: {
       all: { tag: 'Макеты и визуал', desc: 'Общая работа с макетами StP: быстрая подстановка текстов, ресайзы под каналы и перенос в веб.' },
+      smm: { tag: 'Шаблоны каруселей', desc: 'Брендовые шаблоны постов и каруселей StP: SMM меняет тезисы, а сетка, шрифты и цвета остаются фирменными.' },
       design: { tag: 'Ресайзы и макеты', desc: 'Серии ресайзов баннеров StP под соцсети, сайт и дилеров, сборка компонентных шаблонов и перенос в HTML.' },
       marketing: { tag: 'Офферы в шаблонах', desc: 'Быстрая подстановка новых заголовков акций и текстов линеек в готовые шаблоны без ожидания правок.' }
     },
     sheets: {
       all: { tag: 'Таблицы и отчёты', desc: 'Автосборка регулярных отчётов отдела, проверка цифр, сверка прайсов и сводки без ручной копипасты.' },
+      smm: { tag: 'Контент-календарь', desc: 'Рубрикатор и календарь публикаций с охватами и реакциями по каждому посту, чтобы видеть, какие темы заходят.' },
       marketing: { tag: 'Аналитика линеек', desc: 'Автосводки по спросу на линейки StP, ценам конкурентов и активности дилеров с очисткой таблиц.' },
       mp: { tag: 'Цены, маржа и SKU', desc: 'Контроль цен, комиссий площадок, маржи и остатков по каждому комплекту шумоизоляции StP.' },
       cmo: { tag: 'Бюджет и KPI', desc: 'Сводный управленческий дашборд по каналам, расчёт сценариев бюджета на сезонный пик и маржинальность.' }
     },
     notion: {
       all: { tag: 'База знаний StP', desc: 'Единое хранилище брифов, шаблонов удачных запросов, стандартов линеек и итогов встреч отдела.' },
+      smm: { tag: 'Рубрикатор и банк идей', desc: 'Банк инфоповодов, хуков для роликов и утверждённых ответов на частые вопросы автовладельцев.' },
       design: { tag: 'Брифы и брендбук', desc: 'Брендбук StP, визуальные референсы линеек, ТЗ на креативы и библиотека проверенных промптов.' },
       marketing: { tag: 'Контент и запуски', desc: 'Контент-планы, брифы на трейд-акции, презентации новинок StP и чек-листы запусков.' },
       cmo: { tag: 'Регламенты и планёрки', desc: 'Итоги еженедельных планёрок, контроль поручений отдела, правила работы с ИИ и стандарты качества.' }
     },
     telegram: {
       all: { tag: 'Канал и уведомления', desc: 'Подготовка контента для аудитории, быстрые командные сводки и автоматические сигналы по важным событиям.' },
+      smm: { tag: 'Канал и комментарии', desc: 'Черновики постов в канал StP, сбор частых вопросов из комментариев и автоклубов, готовые ответы на утверждение.' },
       marketing: { tag: 'Контент для аудитории', desc: 'Черновики постов для автовладельцев, адаптация текстов под акции и разбор реакций подписчиков.' },
       mp: { tag: 'Сигналы по продажам', desc: 'Утренние сводки заказов WB/Ozon и мгновенные оповещения, если популярный комплект заканчивается.' },
       cmo: { tag: 'Дайджест директора', desc: 'Короткая утренняя сводка по выручке, маркетплейсам, дилерам и резким отклонениям от плана.' }
@@ -3472,6 +3636,7 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
     },
     files: {
       all: { tag: 'Ежедневная рутина', desc: 'Пакетная работа с папками, документами, фото и открытыми страницами сайтов без ручного перебора.' },
+      smm: { tag: 'VK и автофорумы', desc: 'Агент через браузер просматривает VK, автоклубы и форумы, собирает инфоповоды и обсуждения шумоизоляции.' },
       design: { tag: 'Фото и ассеты', desc: 'Сортировка папок с фото материалов StP, пакетное переименование исходников и сбор референсов.' },
       marketing: { tag: 'Конкуренты и материалы', desc: 'Сбор открытых данных с сайтов конкурентов, разбор PDF-каталогов и подготовка текстов под запуски.' },
       mp: { tag: 'Прайсы и выгрузки', desc: 'Быстрая обработка таблиц кабинетов, чистка прайсов и сверка карточек конкурентов на WB и Ozon.' },
@@ -3849,6 +4014,22 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
   syncActiveCanvases();
   checkVisibleReveals(slides[0]);
   requestAnimationFrame(animateChrome);
+})();
+
+(function(){
+  const t=document.getElementById('smmTheses'); if(!t) return;
+  const th={dark:'linear-gradient(160deg,#0f172a,#164e63)',teal:'linear-gradient(160deg,#0e7490,#06B6D4)',warm:'linear-gradient(160deg,#1f2937,#9a3412)'};
+  let cur='dark';
+  function render(){
+    const lines=t.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3);
+    const db=document.getElementById('smmDb').value||'-6 дБ';
+    const box=document.getElementById('smmSlides');
+    box.innerHTML=lines.map((l,i)=>'<div class="smm-slide" style="background:'+th[cur]+'"><i>StP · '+(i+1)+'/'+lines.length+'</i>'+(i===0?'<span class="smm-db">'+db.replace(/</g,'')+'</span>':'')+'<b>'+l.replace(/</g,'')+'</b><small>stplus.ru · шумоизоляция авто</small></div>').join('');
+  }
+  t.addEventListener('input',render); document.getElementById('smmDb').addEventListener('input',render);
+  document.querySelectorAll('#smmThemes button').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.t;document.querySelectorAll('#smmThemes button').forEach(x=>x.classList.toggle('is-active',x===b));render();}));
+  const d=document.getElementById('smmDl'); if(d) d.addEventListener('click',()=>{d.textContent='Серия готова ✓';setTimeout(()=>d.textContent='Скачать серию PNG',2000);});
+  render();
 })();
 
   </script>
