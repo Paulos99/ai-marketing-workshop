@@ -1521,6 +1521,28 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
 .term-f b { display:inline-block; min-width:38px; font-size:10.5px; color:#fff; background:#06B6D4; border-radius:4px; padding:2px 5px; margin-right:8px; text-align:center; }
 .term-ok { margin-top:12px; color:#10B981; font-weight:800; font-family:var(--font-body); font-size:14px; }
 
+.mb { display:flex; flex-direction:column; gap:10px; }
+.mb-h, .mb-arrow { font:800 11.5px/1 var(--font-body); text-transform:uppercase; letter-spacing:.05em; color:#F9A8D4; }
+.mb-arrow { text-align:center; color:rgba(255,255,255,0.6); }
+.mb-board { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:10px; background:#0b0c12; border:1px dashed rgba(255,255,255,0.18); border-radius:12px; padding:12px; }
+.mb-sws { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.mb-sw { height:38px; border-radius:8px; border:1px solid rgba(255,255,255,0.12); position:relative; }
+.mb-sw i { position:absolute; left:5px; bottom:3px; font:600 9px/1 ui-monospace,monospace; color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.8); font-style:normal; }
+.mb-font { display:flex; gap:10px; align-items:center; background:rgba(255,255,255,0.05); border-radius:10px; padding:10px; color:#CBD5E1; font-size:12px; line-height:1.5; }
+.mb-aa { font:900 30px/1 var(--font-display, var(--font-body)); color:#fff; }
+.mb-tex { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; align-content:start; }
+.mb-tex span { height:44px; border-radius:8px; }
+.mb-t1 { background:linear-gradient(135deg,#e5e7eb,#9ca3af 50%,#f3f4f6); }
+.mb-t2 { background:repeating-linear-gradient(45deg,#1f2937 0 6px,#111827 6px 12px); }
+.mb-t3 { background:radial-gradient(circle at 30% 30%,#fbbf24,#78350f 70%); }
+.mb-tex small { grid-column:1/-1; font-size:11px; color:rgba(255,255,255,0.6); }
+.mb-out { display:grid; grid-template-columns:0.8fr 1.4fr 1fr; gap:10px; align-items:end; }
+.mb-o { border-radius:10px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; color:#fff; border:1px solid rgba(255,255,255,0.12); background:linear-gradient(160deg,#111114,#0c4a6e); }
+.mb-o span { align-self:flex-start; font:800 10px/1 var(--font-body); background:#EC4899; border-radius:999px; padding:4px 8px; }
+.mb-o b { font-size:12.5px; }
+.mb-o--card { height:120px; } .mb-o--banner { height:80px; background:linear-gradient(120deg,#111114,#7c2d12); } .mb-o--social { height:96px; background:linear-gradient(160deg,#111114,#374151); }
+.mb-lock { align-self:center; font:800 12.5px/1 var(--font-body); color:#10B981; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:999px; padding:8px 14px; }
+
   </style>
 </head>
 <body>
@@ -2253,7 +2275,7 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
                 <div class="hero-meta-row">
                   <div class="hero-chip"><b>ChatGPT:</b> фоны, сцены и фотоподача</div>
                   <div class="hero-chip"><b>Codex + Figma:</b> массовые ресайзы</div>
-                  <div class="hero-chip"><b>Codex:</b> свои генераторы графики и SVG</div>
+                  <div class="hero-chip"><b>Codex + Figma:</b> мудборд и контент</div>
                 </div>
               </div>
             </div>
@@ -2345,35 +2367,36 @@ html.fs-standalone .rot-btn, html.fs-standalone .rot-ios { display: none; }
             </div>
           </div>
 
-          <!-- Screen 5.4: Example 3 Brand SVG Graphics Generator in Codex -->
+          <!-- Screen 6.4: Example 3 Moodboard in Figma via Codex -->
           <div class="screen">
             <div class="split-screen reveal">
               <div class="story-col">
-                <span class="step-badge">Пример 3 · Вайбкодинг в Codex</span>
-                <h2 class="story-title">Свой генератор фирменной графики, волн и SVG</h2>
+                <span class="step-badge">Пример 3 · Codex + Figma</span>
+                <h2 class="story-title">Автомудборд в Figma и генерация контента</h2>
                 <div class="accent-bar accent-bar--sm"></div>
-                <p class="story-lead">Когда дизайнеру нужны десятки уникальных фонов, акустических волн или технических паттернов в едином стиле StP, <strong>Codex</strong> собирает мини-генератор с пресетами и экспортом чистого SVG прямо в Figma или Illustrator.</p>
+                <p class="story-lead"><strong>Codex</strong> через коннектор Figma автоматически собирает мудборд для новой линейки StP или компании (палитра, шрифты, фактуры, референсы композиции) и на его основе генерирует серию визуалов в едином стиле.</p>
                 <div class="story-points">
-                  <div class="story-point"><span class="point-dot">1</span><div><b>Настройки вместо ручной отрисовки:</b> меняете шаг акустической сетки, угол блика фольги и акцентный цвет линейки StP за пару секунд.</div></div>
-                  <div class="story-point"><span class="point-dot">2</span><div><b>Чистый вектор в один клик:</b> скачиваете готовый SVG или PNG высокого разрешения для упаковки, стенда, баннера или карточки.</div></div>
+                  <div class="story-point"><span class="point-dot">1</span><div><b>Мудборд прямо на холсте Figma:</b> вместо часов ручного сбора референсов Codex раскладывает цвета, типографику, фактуры материалов и свет в готовый фрейм.</div></div>
+                  <div class="story-point"><span class="point-dot">2</span><div><b>Контент в одном стиле из одного источника:</b> на базе утверждённого мудборда сразу собираются баннеры, обложки, карточки и макеты для соцсетей без расхождения по стилю.</div></div>
                 </div>
               </div>
               <div class="ui-window">
-                <div class="ui-bar">
-                  <div class="ui-dots"><span></span><span></span><span></span></div>
-                  <div class="ui-title">Codex · Генератор фирменной графики StP</div>
-                  <div class="ui-badge">Live SVG</div>
-                </div>
+                <div class="ui-bar"><div class="ui-dots"><span></span><span></span><span></span></div><div class="ui-title">Codex + Figma · Мудборд → контент StP</div><div class="ui-badge">Figma</div></div>
                 <div class="ui-body">
-                  <div class="svg-gen-tabs" id="svgGenTabs">
-                    <button type="button" class="svg-gen-tab is-active" data-svg-mode="wave">Акустическая волна</button>
-                    <button type="button" class="svg-gen-tab" data-svg-mode="foil">Сетка фольги StP</button>
-                    <button type="button" class="svg-gen-tab" data-svg-mode="layers">Геометрия слоёв</button>
-                  </div>
-                  <div class="svg-gen-stage" id="svgGenStage" aria-live="polite"></div>
-                  <div class="svg-gen-meta">
-                    <span id="svgGenMeta">Пресет: Акустическая волна · 6 кривых · экспорт SVG / PNG 4K</span>
-                    <span class="status-pill status-pill--ok">Готово для Figma</span>
+                  <div class="mb">
+                    <div class="mb-h">1 · Фрейм мудборда в Figma</div>
+                    <div class="mb-board">
+                      <div class="mb-sws"><span class="mb-sw" style="background:#111114"><i>#111114</i></span><span class="mb-sw" style="background:#0EA5E9"><i>#0EA5E9</i></span><span class="mb-sw" style="background:#C0C7D1"><i>#C0C7D1</i></span><span class="mb-sw" style="background:#F97316"><i>#F97316</i></span></div>
+                      <div class="mb-font"><span class="mb-aa">Аа</span><div><b>Unbounded</b> · заголовки<br/>Onest · текст</div></div>
+                      <div class="mb-tex"><span class="mb-t1"></span><span class="mb-t2"></span><span class="mb-t3"></span><small>Фольга · мастика · пена · контровой свет</small></div>
+                    </div>
+                    <div class="mb-arrow">↓ Генерация на основе мудборда</div>
+                    <div class="mb-out">
+                      <div class="mb-o mb-o--card"><span>3:4</span><b>Карточка WB/Ozon</b></div>
+                      <div class="mb-o mb-o--banner"><span>16:9</span><b>Промо-баннер</b></div>
+                      <div class="mb-o mb-o--social"><span>1:1 ×5</span><b>Серия для соцсетей</b></div>
+                    </div>
+                    <div class="mb-lock">✓ Стиль зафиксирован в Figma</div>
                   </div>
                 </div>
               </div>
@@ -3960,31 +3983,6 @@ Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(function(r){se
     });
   }
 
-
-  /* ==================== SLIDE 5.4: DESIGNERS INTERACTIVE SVG GENERATOR ==================== */
-  const svgGenStage = document.getElementById('svgGenStage');
-  const svgGenMeta = document.getElementById('svgGenMeta');
-  const svgPresets = {
-    wave: { meta: 'Пресет: Акустическая волна · 6 кривых · экспорт SVG / PNG 4K', svg: '<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="stpWaveG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#EC4899" stop-opacity="0.25"/><stop offset="50%" stop-color="#F472B6" stop-opacity="0.95"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0.35"/></linearGradient><radialGradient id="stpGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#EC4899" stop-opacity="0.26"/><stop offset="100%" stop-color="#0d0d12" stop-opacity="0"/></radialGradient></defs><rect width="560" height="220" fill="#0d0d12"/><rect width="560" height="220" fill="url(#stpGlow)"/><g fill="none" stroke="url(#stpWaveG)" stroke-linecap="round"><path d="M-10 110 C 80 35, 160 185, 280 110 C 390 40, 470 180, 570 110" stroke-width="2.6"/><path d="M-10 110 C 90 55, 170 165, 280 110 C 385 58, 465 162, 570 110" stroke-width="1.9" opacity="0.78"/><path d="M-10 110 C 100 72, 180 148, 280 110 C 380 74, 460 146, 570 110" stroke-width="1.4" opacity="0.58"/><path d="M-10 110 C 70 15, 155 205, 280 110 C 395 20, 475 200, 570 110" stroke-width="1.2" opacity="0.45"/><path d="M-10 110 C 110 88, 190 132, 280 110 C 370 88, 450 132, 570 110" stroke-width="1" opacity="0.38"/><line x1="0" y1="110" x2="560" y2="110" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 6"/></g><g fill="#F472B6"><circle cx="140" cy="110" r="3.5"/><circle cx="280" cy="110" r="4.5"/><circle cx="420" cy="110" r="3.5"/></g></svg>' },
-    foil: { meta: 'Пресет: Сетка фольги StP · шаг тиснения 24px · угол блика 38°', svg: '<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="stpFoilPat" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="28" height="28" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/><path d="M0 14 L14 0 L28 14 L14 28 Z" fill="rgba(236,72,153,0.08)" stroke="rgba(244,114,182,0.45)" stroke-width="0.9"/></pattern><linearGradient id="foilShine" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="45%" stop-color="#EC4899" stop-opacity="0.16"/><stop offset="100%" stop-color="#0d0d12" stop-opacity="0.5"/></linearGradient></defs><rect width="560" height="220" fill="#13131a"/><rect width="560" height="220" fill="url(#stpFoilPat)"/><rect width="560" height="220" fill="url(#foilShine)"/><rect x="24" y="24" width="512" height="172" rx="12" fill="none" stroke="rgba(255,255,255,0.16)" stroke-dasharray="6 6"/></svg>' },
-    layers: { meta: 'Пресет: Геометрия слоёв · 3 изометрических уровня · вектор под упаковку', svg: '<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="layTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F9A8D4"/><stop offset="100%" stop-color="#EC4899"/></linearGradient><linearGradient id="layMid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64748B"/><stop offset="100%" stop-color="#1E293B"/></linearGradient><linearGradient id="layBot" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs><rect width="560" height="220" fill="#0d0d12"/><g transform="translate(280, 114)"><polygon points="0,12 165,-34 0,-80 -165,-34" fill="url(#layBot)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" transform="translate(0, 56)"/><polygon points="0,12 165,-34 0,-80 -165,-34" fill="url(#layMid)" stroke="rgba(255,255,255,0.34)" stroke-width="1.4" transform="translate(0, 22)"/><polygon points="0,12 165,-34 0,-80 -165,-34" fill="url(#layTop)" fill-opacity="0.92" stroke="#fff" stroke-opacity="0.6" stroke-width="1.5" transform="translate(0, -14)"/></g><g stroke="rgba(255,255,255,0.24)" stroke-dasharray="3 4"><line x1="115" y1="66" x2="115" y2="136"/><line x1="445" y1="66" x2="445" y2="136"/></g></svg>' }
-  };
-  function renderSvgPreset(mode) {
-    const p = svgPresets[mode];
-    if (!p || !svgGenStage) return;
-    svgGenStage.innerHTML = p.svg;
-    if (svgGenMeta) svgGenMeta.textContent = p.meta;
-  }
-  if (svgGenStage) {
-    renderSvgPreset('wave');
-    document.querySelectorAll('#svgGenTabs .svg-gen-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-svg-mode');
-        document.querySelectorAll('#svgGenTabs .svg-gen-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
-        renderSvgPreset(mode);
-      });
-    });
-  }
 
   /* ==================== IMAGE LIGHTBOX ==================== */
   const imgLightbox = document.getElementById('imgLightbox');
